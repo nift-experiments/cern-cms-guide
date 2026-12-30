@@ -4,8 +4,8 @@
 
 - Pinned upstream: https://github.com/cernopendata/cms-opendata-guide @ `fe78ed7f63a664f8ca3a50af2d487eb81b09340a`.
 - Nift: certified v4.24.0, binary SHA-256 `43f8c7767b05923360f1ea9abf7c6754eb75179188ad608fa379af79aa637b92`, no core modifications.
-- Verification: 0 issues: routes 58/58, headings/code/math/tables/text compared against the pinned MkDocs baseline; negative controls 10/10 detected.
-- Performance (local host, NOT Linode-certified): Local workstation medians (n=3/5): cold full 0.525 s (prepare 0.473 s, Nift build 0.052 s), settled no-change 0.072 s (0 pages rebuilt), single doc edit 0.085 s (1 page), shared template edit 0.086 s (58 pages). Upstream MkDocs local baseline build: 0.92 s. Raw: campaign `evidence/benchmarks_cms_rootweb.json`.
+- Verification: Round 2: 0 issues against pinned MkDocs baseline on both variants; negative controls 10/10; Linode Lighthouse exposed and fixed an agent template CLS defect; responsive overflow audit 0/224 after CSS hardening.
+- Performance (Linode Round 2 raw samples; no 95% CI): Round 2 Linode g6-dedicated-4 (4 vCPU/8 GB, raw samples, no 95% CI): cold 0.95 s vs MkDocs Material 1.60-1.66 s; settled no-change 0.075 s (0 rebuilt); doc edit 0.151 s (1 page); template edit 0.106 s (58 pages). Public 7.06 MB faithful / 6.70 MB agent; generated 1.53/1.19 MB; search 281 KB. Round 1 local exploratory cold 0.525 s retained in campaign archive.
 - Evidence files: `verification/` (committed reports) and campaign `evidence/provenance.json`, `evidence/benchmarks_*.json`, `evidence/incremental_tests.json`.
 
 ## Entry points
@@ -16,7 +16,7 @@
 
 ## Current limitations / handover notes
 
-- All published timings in this campaign are local exploratory measurements. No Linode instance was provisioned; estimated Linode expenditure for this campaign is US$0.00. A future round should repeat the benchmark matrix on a Linode per campaign protocol.
+- Round 2 timings are raw samples on one temporary Linode g6-dedicated-4 (no 95% confidence certification); Round 1 local measurements are retained in campaign evidence. The Linode was deleted and cleanup verified; see campaign PROGRESS/HANDOVER for exact cost. A future round can add ABBA repetitions and confidence intervals.
 - Generated output and upstream source can be recreated from the pinned revision; large outputs are gitignored.
 - See `investigation/KNOWN-DIVERGENCES.md` for explicit scope boundaries and divergences.
 - Do not modify Nift core; report any core issue with a minimal reproduction separately.

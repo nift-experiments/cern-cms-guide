@@ -16,8 +16,8 @@ Not affiliated with, authorised by, sponsored by or endorsed by CERN or the upst
 Authored MkDocs Markdown sources converted directly to HTML route contexts (templates, assets, search).
 
 - Routes/corpus: 58 authored Markdown pages -> 58 routes
-- Verification: 0 issues: routes 58/58, headings/code/math/tables/text compared against the pinned MkDocs baseline; negative controls 10/10 detected.
-- Performance (faithful, local workstation, **not Linode-certified**): Local workstation medians (n=3/5): cold full 0.525 s (prepare 0.473 s, Nift build 0.052 s), settled no-change 0.072 s (0 pages rebuilt), single doc edit 0.085 s (1 page), shared template edit 0.086 s (58 pages). Upstream MkDocs local baseline build: 0.92 s. Raw: campaign `evidence/benchmarks_cms_rootweb.json`.
+- Verification: Round 2: 0 issues against pinned MkDocs baseline on both variants; negative controls 10/10; Linode Lighthouse exposed and fixed an agent template CLS defect; responsive overflow audit 0/224 after CSS hardening.
+- Performance (faithful, Round 2 Linode raw samples; no 95% CI; local Round 1 archive in campaign evidence): Round 2 Linode g6-dedicated-4 (4 vCPU/8 GB, raw samples, no 95% CI): cold 0.95 s vs MkDocs Material 1.60-1.66 s; settled no-change 0.075 s (0 rebuilt); doc edit 0.151 s (1 page); template edit 0.106 s (58 pages). Public 7.06 MB faithful / 6.70 MB agent; generated 1.53/1.19 MB; search 281 KB. Round 1 local exploratory cold 0.525 s retained in campaign archive.
 
 ## Reproduce
 
@@ -31,7 +31,7 @@ Generated contexts and output trees are gitignored. Upstream source is fetched a
 
 ## Known limitations
 
-- Benchmarks were measured on a local Linux workstation, not a dedicated Linode; they are exploratory comparisons, not statistically certified Linode publication results. See campaign `evidence/provenance.json` and `HANDOVER.md`.
+- Round 2 benchmarks were measured on a temporary Linode g6-dedicated-4 as raw samples without 95% CI; Round 1 local measurements are archived. See campaign `evidence/round2/` and `HANDOVER.md`. Expanded ROOT Reference has one known TOC anchor; Open Data batch maintenance differs on 2-3 of 31,671 routes for batches >=10. No generated output is committed.
 - This is an experimental migration of the stated scope, not a claim of complete upstream replacement (see `investigation/KNOWN-DIVERGENCES.md`).
 - No official CERN endorsement or production deployment is implied.
 

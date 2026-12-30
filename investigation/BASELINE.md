@@ -14,8 +14,8 @@ Generation/verification commands are listed in the repository README. Upstream s
 
 ## Verification evidence
 
-0 issues: routes 58/58, headings/code/math/tables/text compared against the pinned MkDocs baseline; negative controls 10/10 detected.
+Round 2: 0 issues against pinned MkDocs baseline on both variants; negative controls 10/10; Linode Lighthouse exposed and fixed an agent template CLS defect; responsive overflow audit 0/224 after CSS hardening.
 
-## Benchmark evidence (local workstation; not Linode-certified)
+## Benchmark evidence (temporary Linode Round 2 raw samples; R1 local in archive)
 
-Local workstation medians (n=3/5): cold full 0.525 s (prepare 0.473 s, Nift build 0.052 s), settled no-change 0.072 s (0 pages rebuilt), single doc edit 0.085 s (1 page), shared template edit 0.086 s (58 pages). Upstream MkDocs local baseline build: 0.92 s. Raw: campaign `evidence/benchmarks_cms_rootweb.json`.
+Round 2 Linode g6-dedicated-4 (4 vCPU/8 GB, raw samples, no 95% CI): cold 0.95 s vs MkDocs Material 1.60-1.66 s; settled no-change 0.075 s (0 rebuilt); doc edit 0.151 s (1 page); template edit 0.106 s (58 pages). Public 7.06 MB faithful / 6.70 MB agent; generated 1.53/1.19 MB; search 281 KB. Round 1 local exploratory cold 0.525 s retained in campaign archive.
