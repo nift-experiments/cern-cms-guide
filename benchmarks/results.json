@@ -11,5 +11,17 @@
   "local_cold_round1": 0.525
  },
  "details": "Round 2 Linode g6-dedicated-4 (4 vCPU/8 GB, raw samples, no 95% CI): cold 0.95 s vs MkDocs Material 1.60-1.66 s; settled no-change 0.075 s (0 rebuilt); doc edit 0.151 s (1 page); template edit 0.106 s (58 pages). Public 7.06 MB faithful / 6.70 MB agent; generated 1.53/1.19 MB; search 281 KB. Round 1 local exploratory cold 0.525 s retained in campaign archive.",
- "source": "cern-campaign/evidence"
+ "source": "cern-campaign/evidence",
+ "round3": {
+  "host": "temporary Linode g6-dedicated-4 (deleted; raw samples, no CI)",
+  "nift": "4.24.0 primary; v4.25 task runner evaluated separately",
+  "results": {
+   "linode_cold_median": 0.864,
+   "linode_noop_median": 0.168,
+   "linode_edit_median": 0.27,
+   "linode_template_median": 0.21,
+   "targets_missed": true
+  },
+  "evidence": "campaign evidence/round3/ and repository verification/"
+ }
 }
