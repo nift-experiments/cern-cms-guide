@@ -1,0 +1,51 @@
+$[mp := "generated/routes/" + page.name + ".json"]$[d := inject(mp)]
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$[html_escape(d.document_title)]</title>
+<meta name="description" content="$[attr_escape(d.description)]">
+<meta name="generator" content="Nift">
+<link rel="canonical" href="$[attr_escape(d.canonical)]">
+<link rel="stylesheet" href="/assets/site.css">
+<script>(function(){try{var t=localStorage.getItem('cod-theme')||'light';document.documentElement.dataset.theme=t}catch(e){}})()</script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+  <a class="brand" href="/index.html"><strong>CMS Open Data Guide</strong></a>
+  <div class="top-actions">
+    <button class="icon-btn search-open" type="button" aria-haspopup="dialog" aria-controls="search-dialog">Search <kbd>/</kbd></button>
+    <button class="icon-btn theme-toggle" type="button" aria-label="Toggle colour theme">◐</button>
+    <a class="icon-btn" href="https://github.com/cernopendata/cms-opendata-guide" rel="noreferrer" aria-label="Upstream repository">GitHub</a>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Guide navigation">
+    <div class="sidebar-inner">$[d.sidebar]</div>
+  </aside>
+  <main id="main" class="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">$[d.breadcrumbs]</nav>
+    <article class="prose md-content">
+$[d.body]
+    </article>
+    <nav class="pager" aria-label="Previous and next pages">$[d.pager_html]</nav>
+    <footer class="doc-footer"><p>CMS Open Data Guide · upstream <a href="https://github.com/cernopendata/cms-opendata-guide">cernopendata/cms-opendata-guide</a> · experimental Nift migration, not an official CERN publication.</p></footer>
+  </main>
+</div>
+<dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
+  <div class="search-panel">
+    <div class="search-head"><h2 id="search-title">Search the guide</h2><button class="icon-btn search-close" type="button" aria-label="Close search">×</button></div>
+    <input id="search-input" class="search-input" type="search" placeholder="Search pages..." autocomplete="off" aria-label="Search pages">
+    <div id="search-results" class="search-results" role="listbox"></div>
+    <p id="search-status" class="search-status" aria-live="polite"></p>
+  </div>
+</dialog>
+<script src="/assets/site.js" defer></script>
+<div hidden aria-hidden="true">@content</div>
+</body>
+</html>

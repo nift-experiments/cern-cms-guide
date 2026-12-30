@@ -1,0 +1,14 @@
+{
+ "repo": "cern-cms-guide",
+ "mode": "faithful",
+ "host": "local workstation (not Linode-certified)",
+ "summary": {
+  "cold": 0.525,
+  "noop": 0.072,
+  "edit": 0.085,
+  "template": 0.086,
+  "upstream_mkdocs": 0.92
+ },
+ "details": "Local workstation medians (n=3/5): cold full 0.525 s (prepare 0.473 s, Nift build 0.052 s), settled no-change 0.072 s (0 pages rebuilt), single doc edit 0.085 s (1 page), shared template edit 0.086 s (58 pages). Upstream MkDocs local baseline build: 0.92 s. Raw: campaign `evidence/benchmarks_cms_rootweb.json`.",
+ "source": "cern-campaign/evidence"
+}
